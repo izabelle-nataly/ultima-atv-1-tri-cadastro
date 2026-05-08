@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Cadastro das Sombras</title>
+    <script>
+        function pesquisarCep(){
+
+            document.getElementById("rua").value = ""
+            document.getElementById("bairro").value ="" 
+            document.getElementById("cidade").value = ""
+            document.getElementById("estado").value = ""
+
+            var validarcep = /^[0-9]{8}$/
+
+            const cep = document.getElementById ("cep").value 
+
+            if(validarcep.test(cep)){  
+
+                erro.textContent = ""
+
+                const cep = document.getElementById ("cep").value 
+                const link = "https://viacep.com.br/ws/" + cep +"/json/?callback=preencherEndereco"
+                var script = document.createElement ("script")
+                script.src = link
+                document.body.appendChild(script)
+
+            } else {
+                erro.textContent = "CEP digitado é inválido!"
+                document.getElementById("cep").value = ""
+            }
+
+    }
+
+        function preencherEndereco(conteudo){
+          if (!("erro" in conteudo)){
+            document.getElementById("rua").value = conteudo.logradouro
+            document.getElementById("bairro").value = conteudo.bairro
+            document.getElementById("cidade").value = conteudo.localidade
+            document.getElementById("estado").value = conteudo.uf
+          } else {
+            erro.textContent = "O CEP digitado não existe!"
+          }
+        }
+
+    </script>
+</head>
+<body>
+
+    <h1>Cadastro das Sombras</h1>
+
+    <form>
+
+        <div class="campo">
+            <label for="nome">Nome</label>
+            <input type="text" id="nome" name="nome" required>
+        </div>
+
+        <div class="campo">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+        </div>
+
+        <div class="campo">
+            <label for="telefone">Telefone</label>
+            <input type="tel" id="telefone" name="telefone" required>
+        </div>
+
+        <div class="campo">
+            <label for="cpf">CPF</label>
+            <input type="text" id="cpf" name="cpf" required>
+        </div>
+
+        <div class="campo">
+            <label for="cep">CEP</label>
+            <input type="text" id="cep" onblur="pesquisarCep()" name="cep" required>
+        </div>
+
+        <p id="erro"></p>
+
+        <div class="campo">
+            <label for="rua">Rua</label>
+            <input type="text" id="rua" name="rua" required>
+        </div>
+
+        <div class="campo">
+            <label for="numero">Número</label>
+            <input type="text" id="numero" name="numero" required>
+        </div>
+
+        <div class="campo">
+            <label for="bairro">Bairro</label>
+            <input type="text" id="bairro" name="bairro" required>
+        </div>
+
+        <div class="campo">
+            <label for="cidade">Cidade</label>
+            <input type="text" id="cidade" name="cidade" required>
+        </div>
+
+        <div class="campo">
+            <label for="estado">UF</label>
+            <input type="text" id="estado" name="estado" maxlength="2" required>
+        </div>
+
+        <div class="campo full">
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" required>
+        </div>
+
+        <div class="campo full">
+            <input type="submit" value="Enviar Cadastro" class="btn_enviar">
+        </div>
+
+    </form>
+
+</body>
+</html>
